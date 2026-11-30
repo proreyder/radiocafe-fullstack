@@ -66,6 +66,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
         }
         entity.setEstadoPedido(domain.getEstadoPedido());
         entity.setTipoEntrega(domain.getTipoEntrega());
+        entity.setMetodoPago(domain.getMetodoPago());
         entity.setDireccionEntrega(domain.getDireccionEntrega());
         entity.setLatitud(domain.getLatitud());
         entity.setLongitud(domain.getLongitud());
@@ -101,6 +102,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
         if(entity.getContactoNombre()!=null) domain.setContacto(new com.radiocafe.domain.model.ContactoPedido(entity.getContactoNombre(),entity.getContactoTelefono(),entity.getContactoCorreo()));
         domain.setEstadoPedido(entity.getEstadoPedido());
         domain.setTipoEntrega(entity.getTipoEntrega());
+        domain.setMetodoPago(entity.getMetodoPago());
         domain.setDireccionEntrega(entity.getDireccionEntrega());
         domain.setLatitud(entity.getLatitud());
         domain.setLongitud(entity.getLongitud());

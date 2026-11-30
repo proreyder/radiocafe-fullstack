@@ -12,7 +12,7 @@ if (-not $settings['DB_PASSWORD']) { throw 'Falta DB_PASSWORD en .env.' }
 $databasePort = if ($settings['DB_PORT']) { $settings['DB_PORT'] } else { '5432' }
 if ($databasePort -notmatch '^\d{1,5}$') { throw 'DB_PORT debe ser un número de puerto.' }
 $previousEnvironment = @{}
-foreach ($variable in @('SPRING_PROFILES_ACTIVE','DB_URL','DB_USER','DB_PASSWORD','DEMO_ENABLED','SPRING_DATASOURCE_URL','SPRING_DATASOURCE_USERNAME','SPRING_DATASOURCE_PASSWORD','SPRING_JPA_HIBERNATE_DDL_AUTO')) {
+foreach ($variable in @('SPRING_PROFILES_ACTIVE','DB_URL','DB_USER','DB_PASSWORD','DEMO_ENABLED','APP_RESTOCK_AGENT_ENABLED','SPRING_DATASOURCE_URL','SPRING_DATASOURCE_USERNAME','SPRING_DATASOURCE_PASSWORD','SPRING_JPA_HIBERNATE_DDL_AUTO')) {
     $previousEnvironment[$variable] = [Environment]::GetEnvironmentVariable($variable, 'Process')
 }
 Push-Location -LiteralPath $projectDirectory
@@ -24,6 +24,7 @@ try {
     $env:DB_USER = 'radiocafe'
     $env:DB_PASSWORD = $settings['DB_PASSWORD']
     $env:DEMO_ENABLED = 'true'
+    $env:APP_RESTOCK_AGENT_ENABLED = 'true'
     $env:SPRING_DATASOURCE_URL = $env:DB_URL
     $env:SPRING_DATASOURCE_USERNAME = $env:DB_USER
     $env:SPRING_DATASOURCE_PASSWORD = $env:DB_PASSWORD

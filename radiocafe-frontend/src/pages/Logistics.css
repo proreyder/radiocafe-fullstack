@@ -1,0 +1,137 @@
+.logistics-panel {
+  margin-top: 1.5rem;
+}
+.logistics-panel .section-heading p {
+  color: #806653;
+}
+.logistics-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.logistics-period button {
+  border: 1px solid #e6cfb5;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #815239;
+  padding: 0.6rem 1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.logistics-period button.active {
+  background: #b94f1d;
+  color: #fff;
+  border-color: #b94f1d;
+}
+.logistics-caption {
+  color: #806b5a;
+  font-size: 0.82rem;
+}
+.logistics-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.logistics-metrics .card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.2rem;
+}
+.logistics-metrics span {
+  color: #806b5a;
+  font-size: 0.85rem;
+}
+.logistics-metrics strong {
+  color: #a7471b;
+  font-size: 1.8rem;
+}
+.logistics-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.logistics-section {
+  padding: 1.4rem;
+}
+.logistics-section h3 {
+  margin: 0 0 0.4rem;
+}
+.logistics-section > p {
+  color: #806b5a;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.logistics-ranking,
+.logistics-low {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+.logistics-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.logistics-rank {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #faead8;
+  color: #a74c20;
+  font-weight: 700;
+}
+.logistics-product {
+  display: grid;
+  flex: 1;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.logistics-bar {
+  height: 6px;
+  border-radius: 8px;
+  background: #f5e9dc;
+  overflow: hidden;
+}
+.logistics-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: #d66a2d;
+}
+.logistics-low li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #f1e4d6;
+  padding-bottom: 0.8rem;
+}
+.logistics-low li span {
+  color: #b34b21;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.logistics-ranking li > strong {
+  white-space: nowrap;
+  color: #a74c20;
+  font-size: 0.85rem;
+}
+@media (max-width: 700px) {
+  .logistics-metrics {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .logistics-metrics .card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logistics-columns {
+    grid-template-columns: 1fr;
+  }
+}

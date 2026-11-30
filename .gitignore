@@ -13,3 +13,6 @@ radiocafe-backend/uploads/
 .env.*
 !.env.example
 *.log
+radiocafe-jsp/target/
+radiocafe-jsp/classpath.txt
+radiocafe-logistica/__pycache__/

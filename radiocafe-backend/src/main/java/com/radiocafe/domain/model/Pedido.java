@@ -29,6 +29,9 @@ public class Pedido {
     public void setContacto(ContactoPedido contacto) { this.contacto=contacto; }
     private EstadoPedido estadoPedido;
     private TipoEntrega tipoEntrega;
+    private String metodoPago = "EFECTIVO";
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
     private String direccionEntrega;
     private Double latitud;
     private Double longitud;

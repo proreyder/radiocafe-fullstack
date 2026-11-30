@@ -17,7 +17,7 @@ public class GuestOrderController {
  public record GuestInput(@NotNull @Valid ContactInput contacto,@NotNull @Valid ApiDtos.OrderInput pedido) {}
  public record Line(int cantidad,String nombreProducto,String personalizacionDescripcion,BigDecimal subtotalLinea) {}
  public record Tracking(Long idPedido,EstadoPedido estadoPedido,TipoEntrega tipoEntrega,BigDecimal subtotal,BigDecimal costoEnvio,BigDecimal descuento,BigDecimal total,Integer minutosPreparacion,Instant preparacionEstimada,String nombreBarista,String metodoPago,List<Line> detalles) {
-  static Tracking of(Pedido p){return new Tracking(p.getIdPedido(),p.getEstadoPedido(),p.getTipoEntrega(),p.getSubtotal(),p.getCostoEnvio(),p.getDescuento(),p.getTotal(),p.getMinutosPreparacion(),p.getPreparacionEstimada(),p.getNombreBarista(),p.getTipoEntrega()==TipoEntrega.DELIVERY?"PAGO_AL_RECIBIR":"PAGO_AL_RECOGER",p.getDetalles().stream().map(d->new Line(d.getCantidad(),d.getNombreProducto(),d.getPersonalizacionDescripcion(),d.getSubtotalLinea())).toList());}
+  static Tracking of(Pedido p){return new Tracking(p.getIdPedido(),p.getEstadoPedido(),p.getTipoEntrega(),p.getSubtotal(),p.getCostoEnvio(),p.getDescuento(),p.getTotal(),p.getMinutosPreparacion(),p.getPreparacionEstimada(),p.getNombreBarista(),p.getMetodoPago(),p.getDetalles().stream().map(d->new Line(d.getCantidad(),d.getNombreProducto(),d.getPersonalizacionDescripcion(),d.getSubtotalLinea())).toList());}
  }
  public record Confirmation(Tracking pedido,String seguimientoToken) {}
  @PostMapping public ResponseEntity<Confirmation> create(@Valid @RequestBody GuestInput input){

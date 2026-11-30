@@ -1,5 +1,5 @@
-const KEY = 'radiocafe.window-session';
-export const tabHeader = 'X-RadioCafe-Tab';
+const KEY = "radiocafe.window-session";
+export const tabHeader = "X-RadioCafe-Tab";
 
 // This selector is not an authentication token: the HttpOnly cookie is also required.
 export function tabId({ fresh = false } = {}) {

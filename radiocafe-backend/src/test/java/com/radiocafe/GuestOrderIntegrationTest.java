@@ -37,7 +37,7 @@ class GuestOrderIntegrationTest {
  @Test void trackingRequiresExactSecretAndDoesNotExposeContactOrSecretHash()throws Exception{
   var result=create();var path="/api/v1/guest/orders/"+id(result);
   mvc.perform(get(path)).andExpect(status().isNotFound());mvc.perform(get(path).header("X-Order-Token","x".repeat(43))).andExpect(status().isNotFound());
-  mvc.perform(get(path).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store")).andExpect(jsonPath("$.estadoPedido").value("PENDIENTE")).andExpect(jsonPath("$.metodoPago").value("PAGO_AL_RECOGER")).andExpect(jsonPath("$.contacto").doesNotExist()).andExpect(jsonPath("$.direccionEntrega").doesNotExist()).andExpect(jsonPath("$.tokenHash").doesNotExist()).andExpect(jsonPath("$.seguimientoToken").doesNotExist());
+  mvc.perform(get(path).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store")).andExpect(jsonPath("$.estadoPedido").value("PENDIENTE")).andExpect(jsonPath("$.metodoPago").value("EFECTIVO")).andExpect(jsonPath("$.contacto").doesNotExist()).andExpect(jsonPath("$.direccionEntrega").doesNotExist()).andExpect(jsonPath("$.tokenHash").doesNotExist()).andExpect(jsonPath("$.seguimientoToken").doesNotExist());
   mvc.perform(get("/api/v1/guest/orders/"+(id(result)+1)).header("X-Order-Token",token(result))).andExpect(status().isNotFound());
  }
  @Test void csrfContactAndDeliveryValidationLeaveStockUnchanged()throws Exception{
@@ -64,5 +64,12 @@ class GuestOrderIntegrationTest {
   mvc.perform(post("/api/v1/guest/orders").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(body().replace("\"cantidad\":2","\"cantidad\":11"))).andExpect(status().isConflict());
   mvc.perform(post("/api/v1/guest/orders").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(body().replace("\"tipoEntrega\":\"PICKUP\"","\"codigoCupon\":\"INVALIDO\",\"tipoEntrega\":\"PICKUP\""))).andExpect(status().isConflict());
   assertThat(orders.count()).isZero();assertThat(products.findById(product).orElseThrow().getStock()).isEqualTo(10);
+ }
+ @Test void selectedPaymentIsStoredAndInvalidMethodsRejected() throws Exception {
+  String chosen=body().replace("\"tipoEntrega\":\"PICKUP\"","\"metodoPago\":\"YAPE\",\"tipoEntrega\":\"PICKUP\"");
+  mvc.perform(post("/api/v1/guest/orders").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(chosen.replace("YAPE","INVALIDO"))).andExpect(status().isBadRequest());
+  var result=mvc.perform(post("/api/v1/guest/orders").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(chosen)).andExpect(status().isCreated()).andExpect(jsonPath("$.pedido.metodoPago").value("YAPE")).andReturn();
+  mvc.perform(get("/api/v1/guest/orders/"+id(result)).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(jsonPath("$.metodoPago").value("YAPE"));
+  mvc.perform(get("/api/v1/orders").session(admin())).andExpect(status().isOk()).andExpect(jsonPath("$[0].metodoPago").value("YAPE"));
  }
 }

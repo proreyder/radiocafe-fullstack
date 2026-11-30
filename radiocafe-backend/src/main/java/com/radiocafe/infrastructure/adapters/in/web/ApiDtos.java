@@ -23,8 +23,8 @@ public final class ApiDtos {
   public Personalizacion toDomain() { return new Personalizacion(tamano,leche,crema,extras); }
  }
  public record OrderLine(@NotNull @Positive Long idProducto,@NotNull @Min(1) @Max(99) Integer cantidad,@Valid PersonalizationInput personalizacion) {}
- public record OrderInput(@NotNull TipoEntrega tipoEntrega,@Size(max=500) String direccionEntrega,@NotEmpty @Size(max=50) List<@NotNull @Valid OrderLine> detalles,@Size(max=30) String codigoCupon) {
-  public Pedido toDomain(Long usuario) {var p=new Pedido();p.setIdUsuario(usuario);p.setCodigoCupon(codigoCupon);p.setTipoEntrega(tipoEntrega);p.setDireccionEntrega(direccionEntrega);
+ public record OrderInput(@NotNull TipoEntrega tipoEntrega,@Size(max=500) String direccionEntrega,@NotEmpty @Size(max=50) List<@NotNull @Valid OrderLine> detalles,@Size(max=30) String codigoCupon,@Pattern(regexp="EFECTIVO|TARJETA|YAPE") String metodoPago) {
+  public Pedido toDomain(Long usuario) {var p=new Pedido();p.setIdUsuario(usuario);p.setCodigoCupon(codigoCupon);p.setTipoEntrega(tipoEntrega);p.setDireccionEntrega(direccionEntrega);if(metodoPago!=null)p.setMetodoPago(metodoPago);
    // Product names and prices are exclusively supplied by the catalog use case.
    for(var d:detalles) {var line=new DetallePedido();line.setIdProducto(d.idProducto());line.setCantidad(d.cantidad());if(d.personalizacion()!=null) line.setPersonalizacion(d.personalizacion().toDomain());p.getDetalles().add(line);}return p;}
  }

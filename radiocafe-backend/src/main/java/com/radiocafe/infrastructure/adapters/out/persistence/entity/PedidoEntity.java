@@ -46,6 +46,8 @@ public class PedidoEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo_entrega", nullable = false, length = 20)
     private TipoEntrega tipoEntrega;
+    @Column(name = "metodo_pago", length = 20)
+    private String metodoPago;
 
     @Column(name = "direccion_entrega", columnDefinition = "TEXT")
     private String direccionEntrega;

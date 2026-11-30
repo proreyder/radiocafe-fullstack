@@ -1,0 +1,251 @@
+.staff-dashboard {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 1.5rem;
+}
+.staff-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.staff-title h2 {
+  font-size: 1.7rem;
+  margin: 0.3rem 0;
+}
+.staff-title p:last-child {
+  color: #826957;
+}
+.staff-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.staff-summary > div {
+  background: #fffaf2;
+  border: 1px solid #eedbc7;
+  border-radius: 15px;
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+  color: #806653;
+}
+.staff-summary strong {
+  font-size: 1.7rem;
+  color: #ad4a1c;
+}
+.staff-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid #e8d7c3;
+}
+.staff-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 0.8rem 1rem;
+  color: #806653;
+  cursor: pointer;
+}
+.staff-tabs button.active {
+  color: #b74e1d;
+  border-bottom: 3px solid #c95820;
+  font-weight: 700;
+}
+.staff-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 1rem;
+}
+.staff-order,
+.staff-empty {
+  background: #fff;
+  border: 1px solid #eddfd0;
+  border-radius: 18px;
+  padding: 1.3rem;
+  box-shadow: 0 6px 22px #57371909;
+}
+.staff-order {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 4px solid #d3682c;
+}
+.staff-order header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.staff-order header small {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #a48570;
+}
+.staff-order h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.staff-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #a64c1e;
+  background: #fff1df;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+}
+.staff-status.status-EN_CAMINO,
+.staff-status.status-ENTREGADO {
+  background: #eaf5e9;
+  color: #477246;
+}
+.staff-order-meta,
+.staff-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #8b7666;
+  font-size: 0.8rem;
+}
+.staff-address {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border-radius: 10px;
+  background: #fff5e8;
+  color: #82502c;
+}
+.staff-address p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+}
+.staff-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.staff-items li {
+  display: grid;
+  gap: 0.3rem;
+  border-bottom: 1px solid #f3e9de;
+  padding-bottom: 0.7rem;
+}
+.staff-items small {
+  color: #a25a2b;
+  background: #fff6eb;
+  border-radius: 7px;
+  padding: 0.5rem;
+}
+.staff-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+.staff-total strong {
+  color: #ac4c1f;
+}
+.staff-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.staff-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a64c1e;
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+.staff-estimate {
+  display: grid;
+  gap: 0.7rem;
+}
+.staff-estimate label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+}
+.staff-estimate input {
+  max-width: 80px;
+}
+.staff-primary {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.staff-empty {
+  text-align: center;
+  padding: 3rem;
+  color: #9e6a48;
+}
+.staff-empty h3 {
+  margin: 0.7rem 0;
+}
+.staff-empty p {
+  color: #8b7666;
+}
+@media (max-width: 600px) {
+  .staff-summary {
+    gap: 0.5rem;
+  }
+  .staff-summary > div {
+    padding: 0.7rem;
+    font-size: 0.72rem;
+  }
+  .staff-summary strong {
+    font-size: 1.25rem;
+  }
+  .staff-order {
+    padding: 1rem;
+  }
+}
+.staff-payment-details {
+  display: grid;
+  gap: 6px;
+  color: #8b7666;
+  font-size: 0.8rem;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff9f1;
+}
+.staff-payment-details .staff-total {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px solid #f0e2d2;
+}
+.staff-item-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.staff-item-line > span {
+  color: #9c643d;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+.staff-estimate-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px;
+  color: #8b5b39;
+  background: #fff4e5;
+  border-radius: 9px;
+  font-size: 0.8rem;
+}
+.staff-contact {
+  display: grid;
+  overflow-wrap: anywhere;
+}
+.staff-status.status-CANCELLED {
+  background: #f8e8e4;
+  color: #9d5548;
+}
