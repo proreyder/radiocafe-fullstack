@@ -7,6 +7,7 @@ import Layout from "../components/Layout";
 import "./HomeHero.css";
 import { CommerceShowcase } from "../components/CommercePanels";
 import { KappuWinnerBanner } from "../components/Contest";
+import MenuBoards from "../components/MenuBoards";
 export default function Home() {
   const { user, login, register } = useAuth();
   const navigate = useNavigate();
@@ -113,6 +114,16 @@ export default function Home() {
       >
         Inicio
       </a>
+      <Link className="artisan-nav-tab" to="/catalogo">
+        Menú
+      </Link>
+      <a
+        className={`artisan-nav-tab ${activeSection === "la-carta" ? "current" : ""}`}
+        aria-current={activeSection === "la-carta" ? "location" : undefined}
+        href="#la-carta"
+      >
+        La carta
+      </a>
       <a
         className={`artisan-nav-tab ${activeSection === "nuestra-esencia" ? "current" : ""}`}
         aria-current={
@@ -122,16 +133,6 @@ export default function Home() {
       >
         Nuestra esencia
       </a>
-      <a
-        className={`artisan-nav-tab ${activeSection === "la-carta" ? "current" : ""}`}
-        aria-current={activeSection === "la-carta" ? "location" : undefined}
-        href="#la-carta"
-      >
-        La carta
-      </a>
-      <Link className="artisan-nav-tab" to="/catalogo">
-        Menú
-      </Link>
       <a
         className={`artisan-nav-tab ${activeSection === "comunidad" ? "current" : ""}`}
         aria-current={activeSection === "comunidad" ? "location" : undefined}
@@ -187,11 +188,12 @@ export default function Home() {
             <small>UNA TAZA A LA VEZ</small>
           </div>
         </section>
+        <MenuBoards />
         <section className="artisan-story paper-section" id="nuestra-esencia">
           <div className="story-polaroid polaroid-left">
             <img
-              src="/images/radiocafe-artesanal-hero.png"
-              alt="Una pausa con café y sabores artesanales"
+              src="/images/local-radiocafe.png"
+              alt="La entrada de RadioCafé"
               loading="lazy"
             />
             <span>Los pequeños placeres.</span>

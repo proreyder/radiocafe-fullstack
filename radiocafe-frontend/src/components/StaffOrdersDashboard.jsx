@@ -73,6 +73,10 @@ export default function StaffOrdersDashboard({
       await refresh();
     }, "Tiempo estimado enviado y preparación iniciada.");
   };
+  const reviewPayment = (order, confirmed) => action(async () => {
+    await api(`/orders/${order.idPedido}/payment`, { method: "PATCH", body: { confirmado: confirmed } });
+    await refresh();
+  }, confirmed ? "Pago confirmado después de la revisión." : "Pago marcado como no verificado.");
   return (
     <section className="staff-dashboard">
       <header className="staff-title">
@@ -277,6 +281,16 @@ export default function StaffOrdersDashboard({
                   </div>
                 </div>
               )}
+              {o.metodoPago === "YAPE" && o.estadoPago && (
+                <div className="staff-payment-details">
+                  <strong>Pago Yape: {{ PENDIENTE: "pendiente", POR_VERIFICAR: "por verificar", CONFIRMADO: "confirmado", RECHAZADO: "no verificado" }[o.estadoPago]}</strong>
+                  {admin && o.estadoPago === "POR_VERIFICAR" && o.estadoPedido !== "CANCELLED" && <>
+                    <small>Comprueba el abono en Yape antes de confirmar.</small>
+                    <button className="button" disabled={busy} onClick={() => reviewPayment(o, true)}>Confirmar pago</button>
+                    <button className="button secondary" disabled={busy} onClick={() => reviewPayment(o, false)}>No se pudo verificar</button>
+                  </>}
+                </div>
+              )}
               {o.preparacionEstimada && (
                 <div className="staff-estimate-note">
                   <Clock3 size={16} />
@@ -318,7 +332,7 @@ export default function StaffOrdersDashboard({
                         }
                       />
                     </label>
-                    <button className="button" disabled={busy}>
+                    <button className="button" disabled={busy || (o.metodoPago === "YAPE" && o.estadoPago && o.estadoPago !== "CONFIRMADO")}>
                       {o.estadoPedido === "PENDIENTE"
                         ? "Iniciar preparación"
                         : "Actualizar tiempo"}
@@ -328,7 +342,7 @@ export default function StaffOrdersDashboard({
               {admin && o.estadoPedido === "PENDIENTE" && (
                 <button
                   className="button secondary staff-primary"
-                  disabled={busy}
+                  disabled={busy || (o.metodoPago === "YAPE" && o.estadoPago && o.estadoPago !== "CONFIRMADO")}
                   onClick={() => change(o, "EN_PREPARACION")}
                 >
                   Iniciar sin estimación

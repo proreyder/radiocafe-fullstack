@@ -277,6 +277,11 @@
 .workspace-page {
   padding-top: 38px;
 }
+@media (max-width: 480px) {
+  .workspace-page { padding-top: 24px; }
+  .workspace-page .table-wrap { max-width: 100%; overflow-x: auto; }
+  .workspace-page input, .workspace-page select, .workspace-page textarea { min-width: 0; max-width: 100%; }
+}
 .workspace-intro {
   display: flex;
   justify-content: space-between;

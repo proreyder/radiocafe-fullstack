@@ -1,6 +1,7 @@
 package com.radiocafe.infrastructure.adapters.in.web;
 import com.radiocafe.domain.model.*;
 import com.radiocafe.domain.ports.in.*;
+import com.radiocafe.application.usecases.PaymentUseCase;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,8 +12,11 @@ import java.util.List;
 @io.swagger.v3.oas.annotations.tags.Tag(name="Pedidos",description="Precios del servidor, stock transaccional y estados según rol. El cliente solo consulta sus pedidos.")
 @RestController @RequestMapping("/api/v1/orders")
 public class OrderController {
- private final CreateOrderUseCase create;private final ManageOrderStateUseCase manage;private final OrderQueryUseCase orders;private final CurrentUser current;
- public OrderController(CreateOrderUseCase create,ManageOrderStateUseCase manage,OrderQueryUseCase orders,CurrentUser current) {this.create=create;this.manage=manage;this.orders=orders;this.current=current;}
+ private final CreateOrderUseCase create;private final ManageOrderStateUseCase manage;private final OrderQueryUseCase orders;private final CurrentUser current;private final PaymentUseCase payments;
+ public OrderController(CreateOrderUseCase create,ManageOrderStateUseCase manage,OrderQueryUseCase orders,CurrentUser current,PaymentUseCase payments) {this.create=create;this.manage=manage;this.orders=orders;this.current=current;this.payments=payments;}
+ @PostMapping("/{id}/payment") @PreAuthorize("hasAnyRole('CLIENTE','ADMINISTRADOR')") public Pedido reportPayment(@PathVariable Long id,Authentication auth){return payments.declarar(id,current.get(auth).idUsuario());}
+ public record PaymentDecision(@jakarta.validation.constraints.NotNull Boolean confirmado) {}
+ @PatchMapping("/{id}/payment") @PreAuthorize("hasRole('ADMINISTRADOR')") public Pedido reviewPayment(@PathVariable Long id,@Valid @RequestBody PaymentDecision input,Authentication auth){return payments.revisar(id,input.confirmado(),current.get(auth).idUsuario());}
  @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('CLIENTE','ADMINISTRADOR')")
  public Pedido create(@Valid @RequestBody ApiDtos.OrderInput input,Authentication auth) {return create.crearPedido(input.toDomain(current.get(auth).idUsuario()));}
  @GetMapping public List<Pedido> list(Authentication auth) {var u=current.get(auth);return orders.listar(u.idUsuario(),u.rol()!=Rol.CLIENTE);}

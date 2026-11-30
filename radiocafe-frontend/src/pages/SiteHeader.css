@@ -255,6 +255,9 @@
 .artisan-layout .header-product-search input::placeholder {
   color: #a98870;
 }
+.artisan-layout .site-header .mobile-menu-toggle {
+  display: none;
+}
 @media (max-width: 1000px) {
   .artisan-layout .header-product-search {
     width: 160px;
@@ -265,5 +268,69 @@
     width: 100%;
     max-width: 260px;
     order: 4;
+  }
+}
+
+@media (max-width: 700px) {
+  .artisan-layout .site-chrome .site-header,
+  .artisan-layout .site-chrome.floating-site-header.is-scrolled > .site-header {
+    min-height: 72px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 9px 16px;
+  }
+  .artisan-layout .site-header .brand.official-brand,
+  .artisan-layout .site-chrome.floating-site-header.is-scrolled .brand.official-brand {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+    border-radius: 9px;
+  }
+  .artisan-layout .site-header .mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e2c3a4;
+    border-radius: 12px;
+    background: #fff8eb;
+    color: #85421f;
+    cursor: pointer;
+  }
+  .artisan-layout .site-chrome .site-header > nav,
+  .artisan-layout .site-chrome.floating-site-header.is-scrolled > .site-header > nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 12px;
+    right: 12px;
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    padding: 14px;
+    border: 1px solid #efd7bd;
+    border-radius: 15px;
+    background: #fff9ef;
+    box-shadow: 0 12px 35px #4f2d1e24;
+  }
+  .artisan-layout .site-chrome .site-header > nav.mobile-nav-open,
+  .artisan-layout .site-chrome.floating-site-header.is-scrolled > .site-header > nav.mobile-nav-open {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 16px;
+  }
+  .artisan-layout.home-layout .site-chrome .site-header nav .artisan-nav-tab,
+  .artisan-layout .site-chrome .site-header > nav > a:not(.button),
+  .artisan-layout.ordering-layout nav > button:not(.button) {
+    color: #754323;
+    text-shadow: none;
+    font-size: .9rem;
+    padding: 9px 4px;
+  }
+  .artisan-layout .header-product-search {
+    flex: 1 0 100%;
+    max-width: none;
+    order: 0;
   }
 }

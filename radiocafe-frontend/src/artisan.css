@@ -5,12 +5,16 @@
   --artisan-ink: #57341f;
   --artisan-paper: #fff3d6;
   --artisan-muted: #9d7a56;
+  --artisan-dots: radial-gradient(ellipse at 25% 20%, #d7a04713 0 13%, transparent 15%),
+    radial-gradient(ellipse at 65% 80%, #d7a04710 0 10%, transparent 12%);
   font-family: "DM Sans", sans-serif;
   scroll-behavior: smooth;
 }
 .artisan-layout {
   color: var(--artisan-ink);
-  background: #fffaf0;
+  background-color: #fff1cf;
+  background-image: var(--artisan-dots);
+  background-size: 45px 38px;
 }
 .artisan-topbar {
   background: #a8471b;
@@ -694,14 +698,16 @@
   border-color: #e7ceb0;
 }
 .artisan-layout.ordering-layout {
-  background: #fffaf0;
+  background-color: #fff1cf;
+  background-image: var(--artisan-dots);
+  background-size: 45px 38px;
 }
 .artisan-layout.ordering-layout .order-breadcrumb {
   background: #f9ebd1;
   border-color: #efdbbb;
 }
 .artisan-layout.ordering-layout .ordering-content {
-  background: #fffaf0;
+  background: transparent;
 }
 .artisan-layout.ordering-layout .product-story h1 {
   font-family: "Caveat", cursive;

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { money } from "../lib/api";
 import ProductVisual from "./ProductVisual";
+import DeliveryAddress from "./DeliveryAddress";
 import SiteHeader from "./SiteHeader";
 import "../pages/Experience.css";
 export default function Checkout({
@@ -143,17 +144,7 @@ export default function Checkout({
               </button>
             </div>
             {delivery === "DELIVERY" && (
-              <label>
-                Dirección de entrega
-                <input
-                  required
-                  disabled={busy}
-                  maxLength={500}
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Calle, número y referencia"
-                />
-              </label>
+              <DeliveryAddress address={address} setAddress={setAddress} disabled={busy} />
             )}
           </div>
           {guest && cart.length > 0 && (
@@ -371,9 +362,9 @@ export default function Checkout({
               ))}
             </div>
             <p>
-              Elige tu medio de pago. Pagarás al{" "}
-              {delivery === "PICKUP" ? "recoger" : "recibir"}; no se realiza
-              ningún cobro en línea.
+              {paymentMethod === "YAPE"
+                ? "Después de registrar el pedido verás el QR de Yape y el importe final. El administrador verificará el abono."
+                : `Pagarás al ${delivery === "PICKUP" ? "recoger" : "recibir"}; no se realiza ningún cobro en línea.`}
             </p>
           </fieldset>
           {error && (

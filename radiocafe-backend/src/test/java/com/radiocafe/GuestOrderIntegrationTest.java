@@ -72,4 +72,20 @@ class GuestOrderIntegrationTest {
   mvc.perform(get("/api/v1/guest/orders/"+id(result)).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(jsonPath("$.metodoPago").value("YAPE"));
   mvc.perform(get("/api/v1/orders").session(admin())).andExpect(status().isOk()).andExpect(jsonPath("$[0].metodoPago").value("YAPE"));
  }
+ @Test void yapeRequiresPrivateDeclarationAndAdminVerificationBeforePreparation() throws Exception {
+  String chosen=body().replace("\"tipoEntrega\":\"PICKUP\"","\"metodoPago\":\"YAPE\",\"tipoEntrega\":\"PICKUP\"");
+  var result=mvc.perform(post("/api/v1/guest/orders").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(chosen)).andExpect(status().isCreated()).andExpect(jsonPath("$.pedido.estadoPago").value("PENDIENTE")).andReturn();
+  var guestPath="/api/v1/guest/orders/"+id(result)+"/payment";
+  var orderPath="/api/v1/orders/"+id(result);
+  var session=admin();
+  mvc.perform(patch(orderPath+"/preparation").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"minutos\":12}")).andExpect(status().isConflict());
+  mvc.perform(post(guestPath).with(csrf()).header("X-Order-Token","x".repeat(43))).andExpect(status().isNotFound());
+  mvc.perform(post(guestPath).with(csrf()).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(jsonPath("$.estadoPago").value("POR_VERIFICAR"));
+  mvc.perform(patch(orderPath+"/payment").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"confirmado\":true}")).andExpect(status().isUnauthorized());
+  mvc.perform(patch(orderPath+"/payment").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"confirmado\":false}")).andExpect(status().isOk()).andExpect(jsonPath("$.estadoPago").value("RECHAZADO"));
+  mvc.perform(post(guestPath).with(csrf()).header("X-Order-Token",token(result))).andExpect(status().isOk());
+  mvc.perform(patch(orderPath+"/payment").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"confirmado\":true}")).andExpect(status().isOk()).andExpect(jsonPath("$.estadoPago").value("CONFIRMADO"));
+  mvc.perform(patch(orderPath+"/preparation").session(session).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{\"minutos\":12}")).andExpect(status().isOk());
+  mvc.perform(get("/api/v1/guest/orders/"+id(result)).header("X-Order-Token",token(result))).andExpect(status().isOk()).andExpect(jsonPath("$.estadoPago").value("CONFIRMADO"));
+ }
 }

@@ -50,6 +50,12 @@ Se aceptan JPG/PNG de hasta 5 MB y 12 megapíxeles. Las fotos se conservan en `r
 
 ## PostgreSQL
 
+### Sugerencias de direcciones para delivery
+
+El formulario acepta direcciones escritas manualmente. Para activar además las sugerencias de Google, crea un proyecto en Google Cloud, habilita la facturación, **Maps JavaScript API** y **Places API (New)**, y crea una clave para aplicaciones web. Restringe la clave por sitios web (incluye `http://127.0.0.1:5173/*` para pruebas) y por las API utilizadas.
+
+Copia `radiocafe-frontend/.env.example` a `radiocafe-frontend/.env.local` y coloca la clave en `VITE_GOOGLE_MAPS_API_KEY`. Reinicia Vite para cargarla. La clave del frontend es visible en el navegador, por lo que debe restringirse y no debe usarse como secreto. Google puede cobrar por el uso según su tarifa. Sin la clave o si el servicio falla, el cliente puede escribir su dirección manualmente.
+
 El modo demo permite exponer sin instalar PostgreSQL. Para demostrar el cambio de adaptador de base de datos, iniciar Docker Desktop y ejecutar desde la raíz:
 
 ```powershell

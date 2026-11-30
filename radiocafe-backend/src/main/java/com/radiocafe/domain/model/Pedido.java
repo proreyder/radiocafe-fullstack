@@ -30,6 +30,20 @@ public class Pedido {
     private EstadoPedido estadoPedido;
     private TipoEntrega tipoEntrega;
     private String metodoPago = "EFECTIVO";
+    private EstadoPago estadoPago;
+    public EstadoPago getEstadoPago() { return estadoPago; }
+    public void setEstadoPago(EstadoPago estadoPago) { this.estadoPago = estadoPago; }
+    public void declararPago() {
+        if (!"YAPE".equals(metodoPago) || estadoPedido == EstadoPedido.CANCELLED ||
+                (estadoPago != EstadoPago.PENDIENTE && estadoPago != EstadoPago.RECHAZADO))
+            throw BusinessException.conflicto("No se puede declarar el pago de este pedido.");
+        estadoPago = EstadoPago.POR_VERIFICAR;
+    }
+    public void revisarPago(boolean confirmado) {
+        if (!"YAPE".equals(metodoPago) || estadoPedido == EstadoPedido.CANCELLED || estadoPago != EstadoPago.POR_VERIFICAR)
+            throw BusinessException.conflicto("El pago no está pendiente de verificación.");
+        estadoPago = confirmado ? EstadoPago.CONFIRMADO : EstadoPago.RECHAZADO;
+    }
     public String getMetodoPago() { return metodoPago; }
     public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
     private String direccionEntrega;
@@ -85,6 +99,9 @@ public class Pedido {
     }
 
     public void cambiarEstado(EstadoPedido nuevo) {
+        if (nuevo == EstadoPedido.EN_PREPARACION && "YAPE".equals(metodoPago)
+                && estadoPago != null && estadoPago != EstadoPago.CONFIRMADO)
+            throw BusinessException.conflicto("El pago por Yape debe confirmarse antes de preparar el pedido.");
         boolean permitido = nuevo != null && switch (estadoPedido) {
             case PENDIENTE -> nuevo == EstadoPedido.EN_PREPARACION || nuevo == EstadoPedido.CANCELLED;
             case EN_PREPARACION -> nuevo == EstadoPedido.LISTO || nuevo == EstadoPedido.CANCELLED;

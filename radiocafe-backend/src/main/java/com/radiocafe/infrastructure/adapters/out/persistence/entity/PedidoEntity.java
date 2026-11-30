@@ -48,6 +48,9 @@ public class PedidoEntity {
     private TipoEntrega tipoEntrega;
     @Column(name = "metodo_pago", length = 20)
     private String metodoPago;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "estado_pago", length = 30)
+    private com.radiocafe.domain.model.EstadoPago estadoPago;
 
     @Column(name = "direccion_entrega", columnDefinition = "TEXT")
     private String direccionEntrega;

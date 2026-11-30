@@ -21,7 +21,6 @@ import Checkout from "../components/Checkout";
 import CartPreview from "../components/CartPreview";
 import FullCatalog from "../components/FullCatalog";
 import useSessionCart from "../lib/useSessionCart";
-import { BaristaAvailability } from "../components/BaristaPanel";
 import ProductCustomizer from "../components/ProductCustomizer";
 import {
   configurationPrice,
@@ -328,7 +327,9 @@ export default function ClientCatalog() {
     setCartOpen(false);
     setTab("orders");
     setCheckoutMessage(
-      "Pedido confirmado. El tiempo de preparación llegará a tus notificaciones.",
+      paymentMethod === "YAPE"
+        ? "Pedido registrado. Revisa el QR y declara tu pago en Mis pedidos."
+        : "Pedido confirmado. El tiempo de preparación llegará a tus notificaciones.",
     );
     await refreshOrders();
     window.scrollTo({ top: 0 });
@@ -504,7 +505,6 @@ export default function ClientCatalog() {
               <section className="ordering-menu">
                 <div className="menu-intro">
                   <h1>Nuestro menú</h1>
-                  <BaristaAvailability />
                 </div>
                 <p
                   className="quick-add-feedback"

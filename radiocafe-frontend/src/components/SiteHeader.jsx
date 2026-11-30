@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "../context/useAuth";
 import { staffRoles } from "../lib/api";
 import NotificationBell from "./NotificationBell";
@@ -12,6 +13,8 @@ export default function SiteHeader({
   disabled = false,
 }) {
   const { user } = useAuth();
+  const navId = useId();
+  const [menuOpen, setMenuOpen] = useState(false);
   const wrapper = useRef(null),
     header = useRef(null);
   const [scrolled, setScrolled] = useState(false),
@@ -38,6 +41,14 @@ export default function SiteHeader({
     observer.observe(header.current);
     return () => observer.disconnect();
   }, [scrolled]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
   return (
     <div
       ref={wrapper}
@@ -60,7 +71,26 @@ export default function SiteHeader({
             height="92"
           />
         </Link>
-        <nav aria-label="Principal">
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+          aria-controls={navId}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((value) => !value)}
+        >
+          {menuOpen ? <X size={23} /> : <Menu size={23} />}
+        </button>
+        <nav
+          id={navId}
+          className={menuOpen ? "mobile-nav-open" : ""}
+          aria-label="Principal"
+          onClick={(event) => {
+            const link = event.target.closest("a");
+            const button = event.target.closest("button");
+            if (link || (button?.parentElement === event.currentTarget && !button.matches(".cart-header, .delivery-header"))) setMenuOpen(false);
+          }}
+        >
           {navigation}
           {!user && !navigation && (
             <>

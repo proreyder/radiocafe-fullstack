@@ -67,6 +67,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
         entity.setEstadoPedido(domain.getEstadoPedido());
         entity.setTipoEntrega(domain.getTipoEntrega());
         entity.setMetodoPago(domain.getMetodoPago());
+        entity.setEstadoPago(domain.getEstadoPago());
         entity.setDireccionEntrega(domain.getDireccionEntrega());
         entity.setLatitud(domain.getLatitud());
         entity.setLongitud(domain.getLongitud());
@@ -103,6 +104,7 @@ public class OrderRepositoryAdapter implements OrderRepositoryPort {
         domain.setEstadoPedido(entity.getEstadoPedido());
         domain.setTipoEntrega(entity.getTipoEntrega());
         domain.setMetodoPago(entity.getMetodoPago());
+        domain.setEstadoPago(entity.getEstadoPago());
         domain.setDireccionEntrega(entity.getDireccionEntrega());
         domain.setLatitud(entity.getLatitud());
         domain.setLongitud(entity.getLongitud());

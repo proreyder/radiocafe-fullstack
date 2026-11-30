@@ -46,6 +46,7 @@ public class CreateOrderUseCaseImpl implements CreateOrderUseCase {
 
         pedido.setIdPedido(null);
         pedido.setEstadoPedido(EstadoPedido.PENDIENTE);
+        if ("YAPE".equals(pedido.getMetodoPago())) pedido.setEstadoPago(EstadoPago.PENDIENTE);
         pedido.setStockDescontado(true);
         pedido.recalcularTotales();
 

@@ -13,6 +13,7 @@ import "../pages/GuestCheckout.css";
 import "../pages/OrderCards.css";
 import { money, api } from "../lib/api";
 import { paymentLabel } from "../lib/paymentMethods";
+import YapePayment from "./YapePayment";
 const labels = {
   PENDIENTE: "Pendiente",
   EN_PREPARACION: "En preparación",
@@ -232,6 +233,7 @@ export default function Orders({ orders, role, refresh, action, busy }) {
                   <strong>{money(o.total)}</strong>
                 </div>
               </div>
+              {role === "CLIENTE" && <YapePayment order={o} onUpdated={refresh} />}
               {o.preparacionEstimada && (
                 <div className="preparation-estimate">
                   <strong>

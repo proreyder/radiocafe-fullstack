@@ -186,35 +186,54 @@
   margin: 2rem auto;
 }
 .home-promotions {
+  padding: 1.1rem 0;
+}
+.home-promotions-heading {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.home-promotions-heading > span {
+  color: #b75220;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.artisan-home .home-promotions-heading h2 {
+  margin: .3rem 0 0;
+  font-size: clamp(2.1rem, 3vw, 2.8rem);
+}
+.home-promotions-grid {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
 }
 .home-promotion {
-  display: flex;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 30px;
-  border: 1px solid #ecd6bd;
-  border-radius: 18px;
-  background: linear-gradient(110deg, #fff6e8, #fbe7cf);
+  gap: 1.25rem;
+  padding: 1.1rem;
+  border: 1px solid #eddbc9;
+  border-radius: 16px;
+  background: #fffaf2;
   color: #633b25;
 }
+.home-promotion-discount {
+  display: grid;
+  place-content: center;
+  min-height: 120px;
+  border-radius: 12px;
+  background: #f8e4ce;
+  color: #a84b20;
+  text-align: center;
+}
+.home-promotion-discount strong { font-size: 2.15rem; line-height: 1; }
+.home-promotion-discount span { margin-top: .45rem; font-size: .7rem; }
 .home-promotion-copy {
   min-width: 0;
 }
-.home-promotion-label {
-  color: #b75220;
-  font-size: 0.68rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-}
-.home-promotion h2 {
-  margin: 6px 0;
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
-}
 .home-promotion p {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 0.9rem;
 }
 .home-promotion p strong {
@@ -222,6 +241,7 @@
   letter-spacing: 0.08em;
 }
 .home-promotion small {
+  display: block;
   color: #8e705a;
   font-size: 0.74rem;
   line-height: 1.5;
@@ -235,20 +255,19 @@
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
+  margin-top: .8rem;
 }
 .home-promotion-link:hover {
   text-decoration: underline;
 }
 @media (max-width: 600px) {
   .home-promotion {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-    padding: 20px;
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 1rem;
+    padding: .9rem;
   }
-  .home-promotion h2 {
-    font-size: 1.35rem;
-  }
+  .home-promotion-discount { min-height: 105px; }
+  .home-promotion-discount strong { font-size: 1.8rem; }
 }
 .order-cart-checkout > .coupon-box {
   display: grid;

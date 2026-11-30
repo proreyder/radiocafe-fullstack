@@ -111,7 +111,7 @@
 }
 @media (max-width: 520px) {
   .artisan-home .bakery-hero {
-    min-height: 780px;
+    min-height: 650px;
   }
   .artisan-home .bakery-hero .bakery-hero-content {
     padding-top: calc(var(--site-header-expanded-height, 100px) + 42px);
@@ -138,6 +138,17 @@
     > .artisan-nav-login {
     font-size: 0.7rem;
     padding: 8px 12px;
+  }
+}
+@media (max-width: 700px) {
+  .artisan-layout.home-layout .site-chrome:not(.is-scrolled) .site-header > nav > a.artisan-nav-tab {
+    color: #754323;
+    text-shadow: none;
+    font-size: .9rem;
+    padding: 9px 4px;
+  }
+  .artisan-layout.home-layout .site-chrome:not(.is-scrolled) .site-header > nav > a.current {
+    color: #bc541d;
   }
 }
 .artisan-layout.home-layout .auth-backdrop {

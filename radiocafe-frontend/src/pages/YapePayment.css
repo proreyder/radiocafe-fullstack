@@ -1,0 +1,26 @@
+.yape-payment {
+  display: grid;
+  justify-items: start;
+  gap: .8rem;
+  margin: 1rem 0;
+  padding: 1.3rem;
+  border: 1px solid #eed8c5;
+  border-radius: 1rem;
+  background: #fffaf4;
+  color: #57341f;
+}
+.yape-payment h3, .yape-payment p { margin: 0; }
+.yape-label { color: #bd5420; font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+.yape-qr {
+  justify-self: center;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border: 10px solid white;
+  border-radius: .65rem;
+  background: white url('/images/yape-qr.png') no-repeat 50% 53.5% / 360% auto;
+  box-shadow: 0 4px 16px #56331d17;
+}
+.yape-recipient { justify-self: center; text-align: center; font-size: .9rem; }
+.yape-status { color: #9f4a20; font-size: .9rem; }
+.yape-payment .button { width: 100%; }

@@ -558,18 +558,22 @@ export function CommerceShowcase({ onSelect, products, compact = false }) {
     return (
       campaigns.length > 0 && (
         <section className="home-promotions" aria-label="Promociones vigentes">
+          <div className="home-promotions-heading">
+            <span>PARA TU PRÓXIMA VISITA</span>
+            <h2>Un detalle para ti.</h2>
+          </div>
+          <div className="home-promotions-grid">
           {campaigns.map((c) => (
             <article className="home-promotion" key={c.id}>
+              <div className="home-promotion-discount" aria-label={`${c.porcentaje}% de descuento`}>
+                <strong>{c.porcentaje}%</strong>
+                <span>de descuento</span>
+              </div>
               <div className="home-promotion-copy">
-                <span className="home-promotion-label">
-                  UN DETALLE PARA TU PRÓXIMA PAUSA
-                </span>
-                <h2>{c.porcentaje}% de descuento</h2>
                 <p>
                   {c.codigo ? (
                     <>
-                      Usa el código <strong>{c.codigo}</strong> al hacer tu
-                      pedido.
+                      Tu código <strong>{c.codigo}</strong>
                     </>
                   ) : (
                     "Descuento aplicado a tu pedido."
@@ -579,12 +583,13 @@ export function CommerceShowcase({ onSelect, products, compact = false }) {
                   Desde {money(c.minimo)} · Hasta{" "}
                   {new Date(c.fin).toLocaleDateString("es-PE")} · No acumulable
                 </small>
+                <Link className="home-promotion-link" to="/catalogo">
+                  Ver menú <span aria-hidden="true">↗</span>
+                </Link>
               </div>
-              <Link className="home-promotion-link" to="/catalogo">
-                Explorar el menú <span aria-hidden="true">↗</span>
-              </Link>
             </article>
           ))}
+          </div>
         </section>
       )
     );

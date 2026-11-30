@@ -194,7 +194,9 @@
   border: 0;
   padding: 0;
   overflow-y: auto;
-  background: #fffaf3;
+  background-color: #fff1cf;
+  background-image: var(--artisan-dots);
+  background-size: 45px 38px;
   color: #553723;
   z-index: 100;
 }
@@ -239,10 +241,12 @@
   padding: 2.5rem 1.5rem 1.8rem;
 }
 .checkout-intro h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  font-family: "Caveat", "Segoe Print", cursive;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #84411e;
   margin: 0.5rem 0 0.8rem;
 }
 .checkout-intro > p:last-child {
@@ -303,6 +307,52 @@
 }
 .checkout-delivery > label {
   margin-top: 1rem;
+}
+.delivery-address {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.delivery-address-search {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.delivery-address-search gmp-place-autocomplete {
+  width: 100%;
+  color-scheme: light;
+  background-color: #fffaf3;
+  color: #57341f;
+  border: 1px solid #e5c9ad;
+  border-radius: 0.75rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+}
+.delivery-address-search gmp-place-autocomplete:focus-within {
+  border-color: #d46322;
+  box-shadow: 0 0 0 3px #d4632226;
+}
+.delivery-address-search gmp-place-autocomplete::part(input) {
+  color: #57341f;
+}
+.delivery-address-search gmp-place-autocomplete::part(focus-ring) {
+  border-color: #d46322;
+}
+.delivery-address-search gmp-place-autocomplete::part(prediction-item) {
+  color: #57341f;
+}
+.delivery-address-map {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border: 1px solid #eedeca;
+  border-radius: 0.75rem;
+  background: #f6eee3;
+}
+.delivery-address small {
+  color: #80644f;
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 .checkout-items {
   background: white;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { api, money } from "../lib/api";
 import { paymentLabel } from "../lib/paymentMethods";
+import YapePayment from "../components/YapePayment";
 import {
   guestOrders,
   rememberGuestOrder,
@@ -248,7 +249,7 @@ export default function GuestTracking() {
                         {order.tipoEntrega === "DELIVERY"
                           ? "Delivery"
                           : "Recojo en local"}{" "}
-                        · Pago pendiente: {paymentLabel(order.metodoPago)}
+                        · Medio de pago: {paymentLabel(order.metodoPago)}
                       </p>
                       <ul className="order-lines">
                         {order.detalles.map((d, i) => (
@@ -278,7 +279,9 @@ export default function GuestTracking() {
                     </section>
                   </div>
                   <aside className="tracking-side">
-                    <section className="card tracking-payment">
+                    {order.metodoPago === "YAPE" && order.estadoPago ? (
+                      <YapePayment order={order} token={token} onUpdated={setOrder} />
+                    ) : <section className="card tracking-payment">
                       <span className="tracking-side-icon">
                         <CreditCard size={22} />
                       </span>
@@ -319,7 +322,7 @@ export default function GuestTracking() {
                           : "recoger"}
                         .
                       </small>
-                    </section>
+                    </section>}
                     <section className="card tracking-link">
                       <h2>Tu enlace de seguimiento</h2>
                       <p>
